@@ -136,7 +136,7 @@ footer{padding:24px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1p
       <button id="f-wt" data-k="wt" aria-pressed="false">3D walkthrough</button>
     </div>
   </div>
-  <p class="credit">Studio work at Sparrow Interactive, 2026. My part on these films: story concept, shot-by-shot storyboards (from my story engine), AI generation and the post-production workflow. Click a film to play it here; each one is also on Google Drive. <a href="https://drive.google.com/drive/folders/1E_jvw_IjKL1Zl1jLHn-Do0mGfQJrjZBB?usp=sharing">All films in one folder</a>.</p>
+  <p class="credit">Studio work at Sparrow Interactive, 2026. My part on these films: story concept, shot-by-shot storyboards (from my story engine), AI generation and the post-production workflow. Click a film to watch it on Google Drive. <a href="https://drive.google.com/drive/folders/1E_jvw_IjKL1Zl1jLHn-Do0mGfQJrjZBB?usp=sharing">All films in one folder</a>.</p>
   <div class="grid" id="grid"></div>
 </div></section>
 
@@ -219,7 +219,8 @@ const draw=k=>{grid.innerHTML=films.map((f,i)=>f[0]===k||k==="all"?`<a class="fi
 draw("all");
 const dlg=document.getElementById("player"),pf=document.getElementById("pframe"),po=document.getElementById("popen");
 const embed=u=>u.includes("drive.google.com")?u.replace(/\/view.*$/,"/preview"):"https://www.youtube-nocookie.com/embed/"+u.split("/").pop()+"?autoplay=1";
-grid.addEventListener("click",e=>{const a=e.target.closest("a.film");if(!a||e.ctrlKey||e.metaKey||e.shiftKey||!dlg.showModal)return;e.preventDefault();const f=films[a.dataset.i];
+const INLINE=false;
+grid.addEventListener("click",e=>{const a=e.target.closest("a.film");if(!INLINE||!a||e.ctrlKey||e.metaKey||e.shiftKey||!dlg.showModal)return;e.preventDefault();const f=films[a.dataset.i];
  document.getElementById("ptitle").textContent=f[1]+", "+f[2];po.href=f[4];po.textContent=f[4].includes("drive.google.com")?"Open in Google Drive":"Open in a new tab";pf.src=embed(f[4]);dlg.showModal()});
 const shut=()=>dlg.close();document.getElementById("pclose").addEventListener("click",shut);
 dlg.addEventListener("click",e=>{if(e.target===dlg)shut()});dlg.addEventListener("close",()=>{pf.src="about:blank"});
