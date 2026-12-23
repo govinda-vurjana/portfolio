@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Govinda Vurjana portfolio</title>
+<meta name="claude:search" content="Portfolio of an AI creative director and agentic AI engineer. It shows sixteen immersive and walkthrough films as a still-image grid linking to the films, a step-by-step diagram of the story engine that turns a client brief into story, shots, storyboards and renders, a craft section on prompts, lip-sync, sound, editing, budget and ComfyUI, and the other AI agents behind the work. Dark cinematic one-page site, like a director's reel page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#141016;--band:#1c1720;--card:#231d28;--ink:#f1ebe3;--mute:#b9afa6;--line:#3a3140;--acc:#ff5a36}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(38px,6vw,64px);font-weight:800}
+h2{font-size:clamp(30px,4vw,46px);font-weight:800}
+h3{font-size:20px;font-weight:700}
+p{margin:0}
+a{color:inherit}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(36px,5vw,80px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.alt{background:var(--band)}
+nav{position:sticky;top:0;z-index:5;background:rgba(20,16,22,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap}
+nav b{font-family:Archivo,sans-serif;font-size:18px;margin-right:auto}
+nav a{text-decoration:none;color:var(--mute);font-size:15px;padding:10px 0}
+nav a:hover,nav a:focus-visible{color:var(--ink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.lede{font-size:clamp(18px,2vw,21px);color:var(--mute);margin-top:18px;max-width:34em}
+.lede strong{color:var(--ink);font-weight:600}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px}
+.figs div{border-top:2px solid var(--acc);padding-top:10px}
+.figs b{display:block;font-family:Archivo,sans-serif;font-size:clamp(24px,3vw,32px);font-weight:800}
+.figs span{font-size:14px;color:var(--mute)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;text-decoration:none;font-weight:600;border:1px solid var(--line)}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#1a0d08}
+.strip{display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:1fr 1fr;gap:10px;aspect-ratio:16/11}
+.strip img{width:100%;height:100%;object-fit:cover;border-radius:6px}
+.strip img:first-child{grid-row:span 2}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:12px}
+.credit{color:var(--mute);max-width:62ch;margin-bottom:22px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px}
+.film{text-decoration:none;background:var(--card);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.film img{aspect-ratio:16/9;width:100%;object-fit:cover;transition:transform .4s}
+.film:hover img,.film:focus-visible img{transform:scale(1.04)}
+.film div{padding:12px 14px 16px;display:grid;gap:4px}
+.film small{color:var(--acc);font-weight:600;font-size:13px}
+.film h3{font-size:18px}
+.film p{color:var(--mute);font-size:14px}
+.engine-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-bottom:34px}
+.engine-intro p{color:var(--mute);font-size:17px}
+.engine-intro p strong{color:var(--ink)}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px;counter-reset:s}
+.flow li{background:var(--card);border-radius:8px;padding:16px;position:relative;counter-increment:s}
+.flow li::before{content:counter(s);font:800 14px Archivo,sans-serif;color:var(--acc)}
+.flow b{display:block;font-family:Archivo,sans-serif;font-size:17px;margin:4px 0}
+.flow span{color:var(--mute);font-size:14px;display:block}
+.flow em{display:inline-block;margin-top:8px;font-style:normal;font-size:13px;font-weight:600;color:#1a0d08;background:var(--acc);padding:2px 8px;border-radius:4px}
+.proof{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:30px}
+.proof div{border-top:1px solid var(--line);padding-top:12px}
+.proof b{font-family:Archivo,sans-serif;font-size:clamp(26px,3.4vw,38px);font-weight:800;display:block}
+.proof span{color:var(--mute);font-size:14px}
+.builds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:30px}
+.builds article,.agents article{background:var(--card);border-radius:8px;padding:22px}
+.builds p,.agents p{color:var(--mute);margin-top:8px}
+.craft{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px;margin-top:26px}
+.craft article{background:var(--card);border-radius:8px;padding:20px}
+.craft p{color:var(--mute);margin-top:8px;font-size:15px}
+.agents{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+.agents .num{font-family:Archivo,sans-serif;font-size:30px;font-weight:800;color:var(--acc);margin-top:14px}
+.agents a{display:inline-block;margin-top:12px;font-weight:600;color:var(--acc);text-decoration:none;padding:6px 0}
+.tl{display:grid;gap:0;margin-top:24px}
+.tl div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;padding:14px 0;border-top:1px solid var(--line)}
+.tl span{color:var(--mute);font-size:14px}
+.tl p{color:var(--mute);font-size:15px}
+.tl b{color:var(--ink)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.tools span{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--mute)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:30px;align-items:end}
+.contact dl{margin:0;display:grid;gap:14px}
+.contact dt{color:var(--mute);font-size:14px}
+.contact dd{margin:0;font-size:19px;font-weight:600;overflow-wrap:anywhere}
+footer{padding:24px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+@media(max-width:900px){.hero .wrap,.engine-intro,.builds,.contact .wrap{grid-template-columns:minmax(0,1fr)}.agents{grid-template-columns:minmax(0,1fr)}.proof{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){nav a{font-size:14px}nav .wrap{gap:14px}.figs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tl div{grid-template-columns:minmax(0,1fr);gap:4px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.film img{transition:none}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap"><b>Govinda Vurjana</b><a href="#films">Films</a><a href="#engine">Story engine</a><a href="#craft">Craft</a><a href="#agents">Agents</a><a href="#contact">Contact</a></div></nav>
+
+<header class="band hero"><div class="wrap">
+  <div>
+    <h1>I direct AI films, and I build the engine that plans them.</h1>
+    <p class="lede">AI creative director and agentic AI engineer at Sparrow Interactive. I built the <strong>story engine</strong> that turns a client brief into story, shots, storyboards and renders, and I lead the team that turns it into finished films for brands like Godrej, Brookfield, Adani Realty and Samana.</p>
+    <div class="figs">
+      <div><b>16</b><span>immersive and walkthrough films</span></div>
+      <div><b>3 days → 1</b><span>brief to storyboard</span></div>
+      <div><b>6 h → 2 h</b><span>post time per render</span></div>
+    </div>
+    <div class="cta"><a class="btn main" href="#films">Watch the films</a><a class="btn" href="#engine">See the story engine</a></div>
+  </div>
+  <div class="strip">
+    <img src="img/f03.jpg" alt="Still from the Samana Developers immersive brand film">
+    <img src="img/f06.jpg" alt="Still from the Marina Bay immersive mood film">
+    <img src="img/f10.jpg" alt="Still from the Godrej Altus walkthrough film">
+  </div>
+</div></header>
+
+<section class="band alt" id="films"><div class="wrap">
+  <div class="head"><h2>Films</h2>
+    <div class="chips" role="group" aria-label="Filter films">
+      <button id="f-all" data-k="all" aria-pressed="true">All 16</button>
+      <button id="f-ai" data-k="ai" aria-pressed="false">AI immersive</button>
+      <button id="f-wt" data-k="wt" aria-pressed="false">3D walkthrough</button>
+    </div>
+  </div>
+  <p class="credit">Studio work at Sparrow Interactive, 2026. My part on these films: story concept, shot-by-shot storyboards (from my story engine), AI generation and the post-production workflow. Each card opens the film on YouTube.</p>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band" id="engine"><div class="wrap">
+  <div class="engine-intro">
+    <h2>The story engine: from a brief to every shot</h2>
+    <p>Filmmakers don't start with images. They start with a story. My engine works the same way: it reads the brief, the site and the renders, finds the story, then plans every shot to serve it. <strong>The intelligence lives in the direction, not just the image model.</strong> A person approves each key choice, so the director stays in charge.</p>
+  </div>
+  <ol class="flow" id="flow"></ol>
+  <div class="proof">
+    <div><b>49 shots</b><span>planned and rendered for one township film in a single run</span></div>
+    <div><b>55 pages</b><span>storyboard PDF from that run</span></div>
+    <div><b>about $1.26</b><span>model cost for the whole run</span></div>
+    <div><b>3 days → 1</b><span>storyboard turnaround at the studio</span></div>
+  </div>
+  <div class="builds">
+    <article><h3>v1: Planner</h3><p>Python, GPT-5 with vision and web search, Flux Kontext and Gemini for renders. Twelve phases run as a fixed state machine, each with a real tool-calling agent inside. Resumable at every phase, with a live studio UI: pipeline rail, conversation and storyboard grid.</p></article>
+    <article><h3>v2: Storyboard engine</h3><p>Node, with image generation through Antigravity MCP workers or Gemini (Nano Banana Pro). Five reviewers check every frame (visual, architectural, style, continuity, narrative), and failing frames are regenerated from their notes. Every frame is traceable to the prompt, references and review that made it.</p></article>
+  </div>
+</div></section>
+
+<section class="band alt" id="craft"><div class="wrap">
+  <h2>Craft: from prompt to final cut</h2>
+  <div class="craft" id="craftgrid"></div>
+</div></section>
+
+<section class="band" id="agents"><div class="wrap">
+  <h2>More agents I built</h2>
+  <div class="agents">
+    <article><h3>CAD to 3D modelling agent</h3><p>Reads a tower's CAD drawings and models it floor by floor in SketchUp. It proposes every change and the modeller approves it first. It has learned 87 lessons from the studio's modellers.</p><div class="num">3 days → 1</div><p>tower modelling time</p><a href="https://drive.google.com/file/d/1zoFmwhxeXExyOHLwiF92mTqUP_wj3afR/view?usp=drive_link">Watch demo 1</a> · <a href="https://drive.google.com/file/d/1i1EyaZdtj_yzbFNB52BhMmDC6iQtMrA9/view?usp=drive_link">Demo 2</a></article>
+    <article><h3>AI render relighting</h3><p>Takes a raw 3ds Max or D5 render and gives it the light of a reference photo while keeping the architecture exact. Built on self-hosted FLUX.1 Kontext, Gemini image and scripted Photoshop.</p><div class="num">6 h → 2 h</div><p>post time per render</p></article>
+    <article><h3>Creative AI workflows</h3><p>Reusable ComfyUI workflows (FLUX, ControlNet, LoRAs) and Google ADK agents that the whole studio pipeline runs on, from look development to final frames.</p><div class="num">1 pipeline</div><p>shared across the studio</p></article>
+  </div>
+</div></section>
+
+<section class="band alt" id="about"><div class="wrap">
+  <h2>Experience</h2>
+  <div class="tl" id="tl"></div>
+  <div class="tools" id="tools"></div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <div><h2>Let's make something.</h2><p class="lede">Open to AI creative director, AI filmmaker and agentic AI roles. Based in Delhi, ready to relocate. Notice period: 7 days.</p></div>
+  <dl>
+    <div><dt>Email</dt><dd><a href="mailto:govinda.vurjana@gmail.com">govinda.vurjana@gmail.com</a></dd></div>
+    <div><dt>Phone</dt><dd>+91 89199 35776</dd></div>
+    <div><dt>Code</dt><dd><a href="https://github.com/govinda-vurjana">github.com/govinda-vurjana</a></dd></div>
+  </dl>
+</div></section>
+
+<footer><div class="wrap">Films © their clients and Sparrow Interactive. Shown as work I contributed to.</div></footer>
+
+<script>
+{
+const films=[
+ ["ai","Adani Realty","Dharavi Experience Centre, Zone 4","25 frames, Hindi narration, 270° screen and floor projection","6mejfhQqleU"],
+ ["ai","Adani Realty","Dharavi Experience Centre, Zone 5","33 narrated beats synced to a projection-mapped model","ByzhjU1-qN8"],
+ ["ai","Samana Developers, Dubai","Immersive brand film","Three decades in one film, for an 80-ft AI screen","QNguMWUZKqM"],
+ ["ai","Gaurs","Kaizen","48 shots, 5:05, one idea: refined every day","lEa1aEz9B8Y"],
+ ["ai","Rajapushpa","Experience Centre film","Eight acts; the masterplan lights up a quarter at a time","mXIKchRbAng"],
+ ["ai","Madhav Constructions","Marina Bay mood film","2:30 for a wall-and-floor immersive screen","f2PYXzDjqSc"],
+ ["wt","Venus Infra","The Universe","624 homes in eight acts, Garba night to night","Ei97jhfibyY"],
+ ["wt","Madhav Constructions","Marina Bay","3:30 as one unbroken journey","0EC6D-Bjz4M"],
+ ["wt","Pranava","Pranava One","A nine-cut opener carries light from the lake to the site","Uhu1FRrVs-Y"],
+ ["wt","Godrej","Altus","52 shots in seven scenes, golden hour to night","LbbYbcVAYGg"],
+ ["wt","Puravankara","Purva Pali Hills","One day in eight acts, sea-facing dawn to night","FQgIoo4NMW8"],
+ ["wt","My Home","South City","One unbroken camera journey in eleven acts","RL0srwSvt7g"],
+ ["wt","Rajapushpa","Skyra","Four minutes, five movements, three towers","QioyTNqUEKI"],
+ ["wt","Brookfield","Waterstones","2:00 across three screens that merge into one","OXSEcQtfGFw"],
+ ["wt","Rajapushpa","Sierra","Eight acts from sunrise to night","Ovi5craqwJM"],
+ ["wt","Sattva","Sumera","One workday, one drive, seven sequences","8NmIJgqp-yU"]];
+const kind={ai:"AI immersive",wt:"3D walkthrough"};
+const grid=document.getElementById("grid");
+const draw=k=>{grid.innerHTML=films.map((f,i)=>f[0]===k||k==="all"?`<a class="film" href="https://youtu.be/${f[4]}" target="_blank" rel="noopener"><img src="img/f${String(i+1).padStart(2,"0")}.jpg" alt="Still from ${f[1]}, ${f[2]}" loading="lazy"><div><small>${kind[f[0]]} · ${f[1]}</small><h3>${f[2]}</h3><p>${f[3]}</p></div></a>`:"").join("")};
+draw("all");
+document.querySelectorAll(".chips button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".chips button").forEach(x=>x.setAttribute("aria-pressed",x===b));draw(b.dataset.k)}));
+
+const steps=[
+ ["Read the project","Brief, site plan and client renders go in; the engine indexes every image and understands the site."],
+ ["Find the premise","What's around the site: the airport, the expressway, the sea. Off-site openings come from here.","Review"],
+ ["Creative routes","Three creative routes, grounded in research on the market.","Pick one"],
+ ["Concept and story bible","Three concepts; the chosen one becomes the story bible every shot follows.","Pick one"],
+ ["Story flow","The walk through the project, reordered for the story, with time of day moving cold to warm.","Review"],
+ ["Characters","A character bible with locked faces, so the same family appears in every shot.","Approve"],
+ ["Duration and voice-over","Length sets the format and pace, 12 to 20 shots a minute, and the voice-over register.","Choose"],
+ ["Script and shot list","Every shot written with its camera, light and the cut or morph into the next one.","Review"],
+ ["Render","Each shot rendered on the real location with the locked character references."],
+ ["Review and fix","Visual, architectural, style, continuity and narrative checks; failing frames are regenerated."],
+ ["Storyboard","A cover plus one page per shot, ready for the production team."],
+ ["Learn","Lessons from the run go into a playbook the next film starts from."]];
+document.getElementById("flow").innerHTML=steps.map(s=>`<li><b>${s[0]}</b><span>${s[1]}</span>${s[2]?`<em>${s[2]}</em>`:""}</li>`).join("");
+
+const tl=[
+ ["Apr 2026 – now","Sparrow Interactive","AI Creative Director / AI Engineer. Story engine, CAD modelling agent, render relighting; story and production lead on 16 films."],
+ ["Dec 2024 – Jan 2026","Stack loops","Agentic AI engineer: email agent, RAG and agent tools on Google ADK, UI and backend."],
+ ["2024 – 2025","Soul AI, OMC Group, Bloody Ink","Prompt engineering for LLMs, automation with n8n and Zapier, AI story analysis for web-series filmmakers."],
+ ["Jan – May 2024","Ai Matrix","Copywriter and AI filmmaker: wrote and produced a complete ed-tech ad with AI tools, concept to final cut."],
+ ["2018 – 2022","Vugido and freelance","Tech lead: backend services, data pipelines, CI/CD; mobile apps in Flutter, React Native and Kotlin."]];
+document.getElementById("tl").innerHTML=tl.map(t=>`<div><span>${t[0]}</span><p><b>${t[1]}</b>. ${t[2]}</p></div>`).join("");
+const craft=[
+ ["Prompts that are kept","Image, video, sound and music prompts are written, refined and logged. Every frame my engine makes is traceable to the prompt and references behind it, and each run's lessons go into a playbook the next film starts from."],
+ ["One look across every shot","A style bible, locked character identities and a continuity check on every frame against the one before, so a family looks like the same family in shot 1 and shot 49."],
+ ["Dialogue and lip-sync","Dialogue shots with believable lip-sync, voiced with ElevenLabs and cut to the performance."],
+ ["Camera like a DP","Every shot planned with its lens, light and movement. Walkthroughs move as one unbroken camera journey, from golden hour to night."],
+ ["Sound and music","AI music and sound-effect prompts written alongside the voice-over, so the film is designed for sound from the shot list on."],
+ ["Edit and colour","Editing and colour in Premiere Pro and DaVinci Resolve, from rough cut to graded final."],
+ ["Working to a budget","Every run is costed. The 49-shot storyboard run cost about $1.26 in model calls, and the engine's studio view shows a live cost meter."],
+ ["ComfyUI","FLUX, ControlNet and LoRAs for look development and character consistency, FLUX.1 Kontext for relighting, and my own Python nodes where the stock ones stop."]];
+document.getElementById("craftgrid").innerHTML=craft.map(c=>`<article><h3>${c[0]}</h3><p>${c[1]}</p></article>`).join("");
+const tools=["ComfyUI","Custom ComfyUI nodes (Python)","FLUX / FLUX.1 Kontext","Nano Banana","GPT Image 2","Kling","Seedance","Higgsfield","Runway","Luma AI","ElevenLabs","Premiere Pro","DaVinci Resolve","Photoshop","3ds Max","D5 Render","SketchUp","Google ADK","GPT-5 / Gemini APIs","Claude Code","Python","Node"];
+document.getElementById("tools").innerHTML=tools.map(t=>`<span>${t}</span>`).join("");
+}
+</script>
+</body>
+</html>
