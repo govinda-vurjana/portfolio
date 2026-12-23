@@ -95,7 +95,7 @@ footer{padding:24px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1p
 .player a{color:var(--acc);font-weight:600;text-decoration:none;padding:10px 0}
 .player button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .player .frame{aspect-ratio:16/9;width:100%;background:#000;border-radius:8px;overflow:hidden}
-.player iframe{width:100%;height:100%;border:0;display:block}
+.player video{width:100%;height:100%;display:block;background:#000;object-fit:contain}
 .film .play{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
 .film .play span{width:56px;height:56px;border-radius:50%;background:rgba(20,16,22,.7);display:grid;place-items:center}
 .film .play span::after{content:"";border-left:16px solid var(--ink);border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
@@ -136,7 +136,7 @@ footer{padding:24px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1p
       <button id="f-wt" data-k="wt" aria-pressed="false">3D walkthrough</button>
     </div>
   </div>
-  <p class="credit">Studio work at Sparrow Interactive, 2026. My part on these films: story concept, shot-by-shot storyboards (from my story engine), AI generation and the post-production workflow. Click a film to watch it on Google Drive. <a href="https://drive.google.com/drive/folders/1E_jvw_IjKL1Zl1jLHn-Do0mGfQJrjZBB?usp=sharing">All films in one folder</a>.</p>
+  <p class="credit">Studio work at Sparrow Interactive, 2026. My part on these films: story concept, shot-by-shot storyboards (from my story engine), AI generation and the post-production workflow. Click a film to play it here. Full-quality copies are on Google Drive. <a href="https://drive.google.com/drive/folders/1E_jvw_IjKL1Zl1jLHn-Do0mGfQJrjZBB?usp=sharing">All films in one folder</a>.</p>
   <div class="grid" id="grid"></div>
 </div></section>
 
@@ -191,7 +191,7 @@ footer{padding:24px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1p
 
 <dialog class="player" id="player" aria-labelledby="ptitle">
   <div class="bar"><h3 id="ptitle"></h3><a id="popen" href="#" target="_blank" rel="noopener">Open in Google Drive</a><button id="pclose" type="button" autofocus>Close</button></div>
-  <div class="frame"><iframe id="pframe" title="Film player" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+  <div class="frame"><video id="pvid" controls playsinline preload="metadata"></video></div>
 </dialog>
 
 <script>
@@ -207,7 +207,7 @@ const films=[
  ["wt","Madhav Constructions","Marina Bay","3:30 as one unbroken journey","https://drive.google.com/file/d/1BmNeiMDT5vKZsYh9R2-je4TQtoEg8jCx/view"],
  ["wt","Pranava","Pranava One","A nine-cut opener carries light from the lake to the site","https://drive.google.com/file/d/1c7Oah--8ttt-wPrJ4ArPNJwO-Z0KoLUH/view"],
  ["wt","Godrej","Altus","52 shots in seven scenes, golden hour to night","https://drive.google.com/file/d/1dricuFS2LXviKyq_fru3RZhAKc62aFv9/view"],
- ["wt","Puravankara","Purva Pali Hills","One day in eight acts, sea-facing dawn to night","https://youtu.be/FQgIoo4NMW8"],
+ ["wt","Puravankara","Purva Pali Hills","One day in eight acts, sea-facing dawn to night","https://drive.google.com/file/d/1l-2OjktoES9N7vPjIspbtM7sWwsnUN8E/view"],
  ["wt","My Home","South City","One unbroken camera journey in eleven acts","https://drive.google.com/file/d/1rcvjaMulUoaLqjk_IYX1Ip6Bnj0uGDEG/view"],
  ["wt","Rajapushpa","Skyra","Four minutes, five movements, three towers","https://drive.google.com/file/d/1dLDWrBvnBZC1WoSE8MwxqAp_1LdAJx2k/view"],
  ["wt","Brookfield","Waterstones","2:00 across three screens that merge into one","https://drive.google.com/file/d/1WX81zAXmSxbCeFbeyR3zKghJbPEmCyGd/view"],
@@ -217,13 +217,12 @@ const kind={ai:"AI immersive",wt:"3D walkthrough"};
 const grid=document.getElementById("grid");
 const draw=k=>{grid.innerHTML=films.map((f,i)=>f[0]===k||k==="all"?`<a class="film" href="${f[4]}" data-i="${i}" target="_blank" rel="noopener"><div class="pic"><img src="img/f${String(i+1).padStart(2,"0")}.jpg" alt="Still from ${f[1]}, ${f[2]}" loading="lazy"><div class="play"><span></span></div></div><div><small>${kind[f[0]]} · ${f[1]}</small><h3>${f[2]}</h3><p>${f[3]}</p></div></a>`:"").join("")};
 draw("all");
-const dlg=document.getElementById("player"),pf=document.getElementById("pframe"),po=document.getElementById("popen");
-const embed=u=>u.includes("drive.google.com")?u.replace(/\/view.*$/,"/preview"):"https://www.youtube-nocookie.com/embed/"+u.split("/").pop()+"?autoplay=1";
-const INLINE=false;
-grid.addEventListener("click",e=>{const a=e.target.closest("a.film");if(!INLINE||!a||e.ctrlKey||e.metaKey||e.shiftKey||!dlg.showModal)return;e.preventDefault();const f=films[a.dataset.i];
- document.getElementById("ptitle").textContent=f[1]+", "+f[2];po.href=f[4];po.textContent=f[4].includes("drive.google.com")?"Open in Google Drive":"Open in a new tab";pf.src=embed(f[4]);dlg.showModal()});
+const dlg=document.getElementById("player"),pv=document.getElementById("pvid"),po=document.getElementById("popen");
+const NOWEB=new Set([6]);
+grid.addEventListener("click",e=>{const a=e.target.closest("a.film");if(!a||NOWEB.has(+a.dataset.i)||e.ctrlKey||e.metaKey||e.shiftKey||!dlg.showModal)return;e.preventDefault();const i=+a.dataset.i,f=films[i],nn=String(i+1).padStart(2,"0");
+ document.getElementById("ptitle").textContent=f[1]+", "+f[2];po.href=f[4];po.textContent=f[4].includes("drive.google.com")?"Open in Google Drive":"Open in a new tab";pv.poster="img/f"+nn+".jpg";pv.src="video/f"+nn+".mp4";dlg.showModal();pv.play().catch(()=>{})});
 const shut=()=>dlg.close();document.getElementById("pclose").addEventListener("click",shut);
-dlg.addEventListener("click",e=>{if(e.target===dlg)shut()});dlg.addEventListener("close",()=>{pf.src="about:blank"});
+dlg.addEventListener("click",e=>{if(e.target===dlg)shut()});dlg.addEventListener("close",()=>{pv.pause();pv.removeAttribute("src");pv.load()});
 document.querySelectorAll(".chips button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".chips button").forEach(x=>x.setAttribute("aria-pressed",x===b));draw(b.dataset.k)}));
 
 const steps=[
