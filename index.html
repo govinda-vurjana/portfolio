@@ -88,6 +88,18 @@ nav a:hover,nav a:focus-visible{color:var(--ink)}
 .contact dt{color:var(--mute);font-size:14px}
 .contact dd{margin:0;font-size:19px;font-weight:600;overflow-wrap:anywhere}
 footer{padding:24px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+.player{border:0;padding:0;background:transparent;width:min(1100px,94vw);max-width:none;color:var(--ink)}
+.player::backdrop{background:rgba(8,6,10,.88)}
+.player .bar{display:flex;align-items:center;gap:16px;margin-bottom:10px}
+.player h3{margin-right:auto;font-size:18px}
+.player a{color:var(--acc);font-weight:600;text-decoration:none;padding:10px 0}
+.player button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.player .frame{aspect-ratio:16/9;width:100%;background:#000;border-radius:8px;overflow:hidden}
+.player iframe{width:100%;height:100%;border:0;display:block}
+.film .play{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.film .play span{width:56px;height:56px;border-radius:50%;background:rgba(20,16,22,.7);display:grid;place-items:center}
+.film .play span::after{content:"";border-left:16px solid var(--ink);border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+.film .pic{position:relative;overflow:hidden}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 @media(max-width:900px){.hero .wrap,.engine-intro,.builds,.contact .wrap{grid-template-columns:minmax(0,1fr)}.agents{grid-template-columns:minmax(0,1fr)}.proof{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){nav a{font-size:14px}nav .wrap{gap:14px}.figs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tl div{grid-template-columns:minmax(0,1fr);gap:4px}}
@@ -124,7 +136,7 @@ footer{padding:24px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1p
       <button id="f-wt" data-k="wt" aria-pressed="false">3D walkthrough</button>
     </div>
   </div>
-  <p class="credit">Studio work at Sparrow Interactive, 2026. My part on these films: story concept, shot-by-shot storyboards (from my story engine), AI generation and the post-production workflow. Each card opens the film on Google Drive. <a href="https://drive.google.com/drive/folders/1E_jvw_IjKL1Zl1jLHn-Do0mGfQJrjZBB?usp=sharing">All films in one folder</a>.</p>
+  <p class="credit">Studio work at Sparrow Interactive, 2026. My part on these films: story concept, shot-by-shot storyboards (from my story engine), AI generation and the post-production workflow. Click a film to play it here; each one is also on Google Drive. <a href="https://drive.google.com/drive/folders/1E_jvw_IjKL1Zl1jLHn-Do0mGfQJrjZBB?usp=sharing">All films in one folder</a>.</p>
   <div class="grid" id="grid"></div>
 </div></section>
 
@@ -177,6 +189,11 @@ footer{padding:24px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1p
 
 <footer><div class="wrap">Films © their clients and Sparrow Interactive. Shown as work I contributed to.</div></footer>
 
+<dialog class="player" id="player" aria-labelledby="ptitle">
+  <div class="bar"><h3 id="ptitle"></h3><a id="popen" href="#" target="_blank" rel="noopener">Open in Google Drive</a><button id="pclose" type="button" autofocus>Close</button></div>
+  <div class="frame"><iframe id="pframe" title="Film player" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+</dialog>
+
 <script>
 {
 const films=[
@@ -195,11 +212,17 @@ const films=[
  ["wt","Rajapushpa","Skyra","Four minutes, five movements, three towers","https://drive.google.com/file/d/1dLDWrBvnBZC1WoSE8MwxqAp_1LdAJx2k/view"],
  ["wt","Brookfield","Waterstones","2:00 across three screens that merge into one","https://drive.google.com/file/d/1WX81zAXmSxbCeFbeyR3zKghJbPEmCyGd/view"],
  ["wt","Rajapushpa","Sierra","Eight acts from sunrise to night","https://drive.google.com/file/d/1nUsz-wz36hFjQdWh9r-FS4ncscsW7mjx/view"],
- ["wt","Sattva","Sumera","One workday, one drive, seven sequences","https://youtu.be/8NmIJgqp-yU"]];
+ ["wt","Sattva","Sumera","One workday, one drive, seven sequences","https://drive.google.com/file/d/199-z-HID9imXU1fvSLm14njLoIs3oM5_/view"]];
 const kind={ai:"AI immersive",wt:"3D walkthrough"};
 const grid=document.getElementById("grid");
-const draw=k=>{grid.innerHTML=films.map((f,i)=>f[0]===k||k==="all"?`<a class="film" href="${f[4]}" target="_blank" rel="noopener"><img src="img/f${String(i+1).padStart(2,"0")}.jpg" alt="Still from ${f[1]}, ${f[2]}" loading="lazy"><div><small>${kind[f[0]]} · ${f[1]}</small><h3>${f[2]}</h3><p>${f[3]}</p></div></a>`:"").join("")};
+const draw=k=>{grid.innerHTML=films.map((f,i)=>f[0]===k||k==="all"?`<a class="film" href="${f[4]}" data-i="${i}" target="_blank" rel="noopener"><div class="pic"><img src="img/f${String(i+1).padStart(2,"0")}.jpg" alt="Still from ${f[1]}, ${f[2]}" loading="lazy"><div class="play"><span></span></div></div><div><small>${kind[f[0]]} · ${f[1]}</small><h3>${f[2]}</h3><p>${f[3]}</p></div></a>`:"").join("")};
 draw("all");
+const dlg=document.getElementById("player"),pf=document.getElementById("pframe"),po=document.getElementById("popen");
+const embed=u=>u.includes("drive.google.com")?u.replace(/\/view.*$/,"/preview"):"https://www.youtube-nocookie.com/embed/"+u.split("/").pop()+"?autoplay=1";
+grid.addEventListener("click",e=>{const a=e.target.closest("a.film");if(!a||e.ctrlKey||e.metaKey||e.shiftKey||!dlg.showModal)return;e.preventDefault();const f=films[a.dataset.i];
+ document.getElementById("ptitle").textContent=f[1]+", "+f[2];po.href=f[4];po.textContent=f[4].includes("drive.google.com")?"Open in Google Drive":"Open in a new tab";pf.src=embed(f[4]);dlg.showModal()});
+const shut=()=>dlg.close();document.getElementById("pclose").addEventListener("click",shut);
+dlg.addEventListener("click",e=>{if(e.target===dlg)shut()});dlg.addEventListener("close",()=>{pf.src="about:blank"});
 document.querySelectorAll(".chips button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".chips button").forEach(x=>x.setAttribute("aria-pressed",x===b));draw(b.dataset.k)}));
 
 const steps=[
